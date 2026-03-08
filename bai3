@@ -1,0 +1,18 @@
+private void btnThucHien_Click(object sender, EventArgs e)
+{
+    double dongia = double.Parse(txtDonGia.Text);
+    int soluong = int.Parse(txtSoLuong.Text);
+
+    double tong = dongia * soluong;
+
+    if (chkGiamGia.Checked)
+    {
+        if (rad5.Checked)
+            tong *= 0.95;
+
+        if (rad10.Checked)
+            tong *= 0.9;
+    }
+
+    txtTongTien.Text = tong.ToString();
+}
