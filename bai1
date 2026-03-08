@@ -1,0 +1,61 @@
+using System;
+using System.Windows.Forms;
+
+namespace Bai1_TinhTong
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            toolTip1.SetToolTip(txtA, "Nhập số nguyên");
+            toolTip1.SetToolTip(txtB, "Nhập số nguyên");
+        }
+
+        private void btnTong_Click(object sender, EventArgs e)
+        {
+            if (!int.TryParse(txtA.Text, out int a) ||
+                !int.TryParse(txtB.Text, out int b))
+            {
+                MessageBox.Show("Phải nhập số nguyên");
+                return;
+            }
+
+            int min = Math.Min(a, b);
+            int max = Math.Max(a, b);
+
+            int sum = 0;
+
+            for (int i = min; i <= max; i++)
+                sum += i;
+
+            lblKetQua.Text = "Kết quả: " + sum;
+        }
+
+        private void btnLamLai_Click(object sender, EventArgs e)
+        {
+            txtA.Clear();
+            txtB.Clear();
+            lblKetQua.Text = "";
+            txtA.Focus();
+        }
+
+        private void btnThoat_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void txt_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) &&
+                !char.IsControl(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+    }
+}
